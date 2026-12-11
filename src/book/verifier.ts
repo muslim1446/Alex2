@@ -42,7 +42,17 @@ export function verifyCompiledBook(book: CompiledBook): VerificationReport {
     book.appendix.entries.length === 100;
   l1Details.push(`International parts & apparatus complete: ${hasPublishingParts}`);
 
-  const l1Passed = hasMinWords && hasAllChapters && validTimeline && hasPublishingParts;
+  const joinedCopyright = book.frontMatter.copyrightNotice.join(' ');
+  const standaloneLabelValid =
+    book.edition === 'en-US'
+      ? book.editionLabel.includes('Mandated Original') &&
+        book.editionLabel.includes('Original American English') &&
+        !/omnibus/i.test(joinedCopyright)
+      : !/omnibus|الثلاثي/i.test(joinedCopyright);
+  l1Details.push(`Standalone publication labeling valid (English Original mandated): ${standaloneLabelValid}`);
+
+  const l1Passed =
+    hasMinWords && hasAllChapters && validTimeline && hasPublishingParts && standaloneLabelValid;
   layers.push({
     layer: 1,
     name: 'Layer 1: Word Count >= 300,000 & International Book Structure',
@@ -211,7 +221,10 @@ export interface PdfIntegrityResult {
   errors: string[];
 }
 
-export async function verifyCompiledPdf(pdfPath: string): Promise<PdfIntegrityResult> {
+export async function verifyCompiledPdf(
+  pdfPath: string,
+  minPages = 700,
+): Promise<PdfIntegrityResult> {
   const errors: string[] = [];
   const bytes = await fs.readFile(pdfPath);
   const fileSizeBytes = bytes.byteLength;
@@ -219,7 +232,7 @@ export async function verifyCompiledPdf(pdfPath: string): Promise<PdfIntegrityRe
   if (!bytes.subarray(0, 5).toString('ascii').startsWith('%PDF-')) {
     errors.push('Missing %PDF- header signature');
   }
-  if (fileSizeBytes < 2_000_000) {
+  if (fileSizeBytes < 1_000_000) {
     errors.push(`PDF unexpectedly small (${fileSizeBytes} bytes)`);
   }
 
@@ -227,8 +240,8 @@ export async function verifyCompiledPdf(pdfPath: string): Promise<PdfIntegrityRe
   try {
     const doc = await PDFDocument.load(bytes);
     pageCount = doc.getPageCount();
-    if (pageCount < 1500) {
-      errors.push(`Expected >= 1500 total omnibus pages across 3 editions, got ${pageCount}`);
+    if (pageCount < minPages) {
+      errors.push(`Expected >= ${minPages} pages, got ${pageCount}`);
     }
   } catch (err) {
     errors.push(`PDFDocument.load failed: ${(err as Error).message}`);

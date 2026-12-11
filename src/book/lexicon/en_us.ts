@@ -387,7 +387,7 @@ export function buildEnUsChapter(
 }
 
 export const EN_US_BOOK_META = {
-  editionLabel: 'Original American English Edition',
+  editionLabel: 'Mandated Original Publication — Original American English Edition',
   bookTitle: 'The Ledger of 4B',
   subtitle: 'A Ten-Year First-Person Chronicle of Alex Vance (March 9, 2016 – March 9, 2026)',
   authorName: 'Alex Vance',
@@ -398,11 +398,11 @@ export const EN_US_BOOK_META = {
     halfTitle: 'The Ledger of 4B',
     copyrightNotice: [
       'THE LEDGER OF 4B: A Ten-Year First-Person Chronicle (2016–2026)',
-      'Original American English Edition — International First Printing',
-      'Copyright © 2026 by Alex Vance. All rights reserved under International and Pan-American Copyright Conventions.',
-      'ISBN 979-8-90041-201-6 (Omnibus Trilingual Edition)',
-      'Published simultaneously in Original American English, Jordanian Arabic (النسخة العربية الأردنية), and Johor-Riau Malay (Edisi Bahasa Melayu Johor-Riau).',
-      'Typeset in Noto Serif & Noto Naskh Arabic at 6 × 9 inches International Trade Book Standard.',
+      'Mandated Original Publication — Original American English Edition (Standalone Volume)',
+      'Original Text Copyright © 2026 by Alex Vance. All rights reserved under International and Pan-American Copyright Conventions.',
+      'Standalone Original ISBN 979-8-90041-201-6',
+      'Separate standalone derivative publications are issued in Jordanian Arabic (ISBN 979-8-90041-202-3) and Johor-Riau Malay (ISBN 979-8-90041-203-0).',
+      'Typeset in Noto Serif at 6 × 9 inches International Trade Book Standard.',
       'Psychological profiling architecture calibrated to Piaget, Erikson, Kohlberg, Bowlby, and standardized multiple-intelligence & coping indices.',
     ],
     dedication:
@@ -425,17 +425,17 @@ export const EN_US_BOOK_META = {
       'Wait—before you settle into trusting the simplicity of that opening paragraph, remember one rule I learned the hard way between 2016 and 2026: in a household of career teachers, every clean introduction acts like a locked classroom door hiding the storage closet behind the map of New York State. Every chapter inside this chronicle starts with what I believed on the day I inked the date, and more than seventy percent of the time, a later page reaches backward across months or years to turn an innocent measurement upside down.',
       'I started writing on March 9, 2016, when I turned six years old—not because a boy with a twenty-percent verbal score naturally dreams of writing a three-hundred-thousand-word manuscript, but because Dr. Harlan told my parents a boy recovering from post-traumatic mutism needed a private floorplan notebook where nobody graded his grammar. My father gave me a black composition grade ledger, placed a sharp cedar pencil between my stiff fingers, and whispered the words that anchored the next ten years of my life: "Write the room first, Alex. People forget faces, but rooms keep their corners."',
       'What neither parent realized when they handed me that ledger was that I possessed seventy-percent spatial-visual recall, seventy-percent kinesthetic vigilance, ninety-percent intrapersonal auditing, and ninety-percent existential obsession—combined with a twelve-to-six coping imbalance that kept my face calm at breakfast while my mind indexed every key, shoeprint, receipt, and radiator knock across ten full years until March 9, 2026.',
-      'You are not reading a third-person biography about a boy named Alex. You are reading my own black ledger, compiled across ten chronological parts and one hundred chapters, cross-verified sentence by sentence, and released simultaneously in American English, Jordanian Arabic, and Johor-Riau Malay—the three languages my mother carried across borders before my birth. Measure every room beside me as you turn the leaf. By the final page on my sixteenth birthday, nothing from March 9, 2016 will look the way it looked when I lit six candles on an oak table with a wet fourth water ring.',
+      'You are not reading a third-person biography about a boy named Alex. You are reading the mandated Original American English edition of my own black ledger, compiled across ten chronological parts and one hundred chapters, cross-verified sentence by sentence, with separate standalone publications issued for Jordanian Arabic and Johor-Riau Malay—the three languages my mother carried across borders before my birth. Measure every room beside me as you turn the leaf. By the final page on my sixteenth birthday, nothing from March 9, 2016 will look the way it looked when I lit six candles on an oak table with a wet fourth water ring.',
     ],
   },
   epilogue: {
-    title: 'Epilogue: Three Languages, One Open Ledger (March 9, 2026)',
+    title: 'Epilogue: One Original Ledger Across Three Standalone Editions (March 9, 2026)',
     paragraphs: [
       'Ten years have passed since I measured seven left sneakers across our Morningside Heights kitchen linoleum. Today is March 9, 2026. I am sixteen years old—still blond, still O-negative, still the only child living inside Apartment 4B—yet the boy who counted tiles to stop his chest from shaking now holds the complete unredacted architecture of 2009 through 2026 in both hands.',
       'Every twist you survived across these one hundred chapters—from the silver radiator key and the cash EpiPen receipts for J.V., to the twenty-eight-inch dumbwaiter void, Nurse Gable’s hospital log twenty-six minutes after my birth, Coach Benjamin Miller’s hallway wire, Arthur Voss’s blackmail binder, Daniel Vance’s federal testimony, and the five-year-old rice-paper warning I hid inside my own back binding—finally locks into plain sight without a single missing hinge.',
-      'Mom once wondered why I worked so stubbornly to bring this testimony into Jordanian Arabic and Johor-Riau Malay alongside American English. Her letter from Vault 409 answered that too: she taught refugee children in Amman and secondary literature in Johor Bahru long before returning to Manhattan classrooms in 2008. Putting this ledger into all three tongues ensures that no single city, archive, or redaction stamp can erase the record a second time.',
+      'Mom once wondered why I worked so stubbornly to preserve separate standalone editions in Jordanian Arabic and Johor-Riau Malay alongside this mandated Original American English publication. Her letter from Vault 409 answered that too: she taught refugee children in Amman and secondary literature in Johor Bahru long before returning to Manhattan classrooms in 2008. Keeping three separate volumes ensures that no single city, archive, or redaction stamp can erase the record a second time.',
       'My coping numbers no longer paralyze me. Acceptance Twelve taught me patience without cowardice; Problem Solving Six finally climbed onto its feet the afternoon I walked down Stairwell B without flinching and handed the unedited security disc over the counter. I still write in crisp, concrete sentences that trust wall measurements over decorative adjectives, because truth needs strong corners far more than pretty sky.',
-      'If you hold this volume tonight—whether you read me in New York English, عمّان Arabic, or Johor-Riau Malay—you are holding the fourth chair I could not explain at age six. Sit down across from me. Check the dates, test the margins, verify every spiral twist backward to Chapter 1, and keep the lights on in the hallway after I close the cover.',
+      'If you hold this Original volume tonight, you are holding the fourth chair I could not explain at age six. Sit down across from me. Check the dates, test the margins, verify every spiral twist backward to Chapter 1, and keep the lights on in the hallway after I close the cover.',
     ],
   },
   appendix: {

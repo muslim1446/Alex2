@@ -42,17 +42,22 @@ for (const edition of EDITIONS) {
   });
 }
 
-test('Compiled omnibus PDF exists and passes binary & page integrity checks', async () => {
-  const pdfPath = path.resolve(
-    process.cwd(),
-    'public/books/Alex_2016_2026_International_Three_Editions.pdf',
-  );
-  assert.equal(fs.existsSync(pdfPath), true, 'Compiled PDF missing on disk');
-  const pdfResult = await verifyCompiledPdf(pdfPath);
-  assert.equal(
-    pdfResult.passed,
-    true,
-    `PDF integrity failed: ${pdfResult.errors.join('; ')}`,
-  );
-  assert.ok(pdfResult.pageCount >= 1500, `Unexpected low page count: ${pdfResult.pageCount}`);
-});
+const STANDALONE_PDFS: { edition: EditionId; file: string }[] = [
+  { edition: 'en-US', file: 'Alex_Vance_The_Ledger_of_4B_Original_English.pdf' },
+  { edition: 'ar-JO', file: 'Alex_Vance_Daftar_Shuqqah_4B_Jordanian_Arabic.pdf' },
+  { edition: 'ms-JR', file: 'Alex_Vance_Buku_Rekod_4B_Johor_Riau_Malay.pdf' },
+];
+
+for (const item of STANDALONE_PDFS) {
+  test(`Standalone compiled PDF for ${item.edition} passes binary & page integrity checks`, async () => {
+    const pdfPath = path.resolve(process.cwd(), 'public/books', item.file);
+    assert.equal(fs.existsSync(pdfPath), true, `Missing standalone PDF: ${item.file}`);
+    const pdfResult = await verifyCompiledPdf(pdfPath, 700);
+    assert.equal(
+      pdfResult.passed,
+      true,
+      `${item.file} integrity failed: ${pdfResult.errors.join('; ')}`,
+    );
+    assert.ok(pdfResult.pageCount >= 700, `Unexpected low page count: ${pdfResult.pageCount}`);
+  });
+}

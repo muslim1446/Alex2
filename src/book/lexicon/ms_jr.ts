@@ -385,7 +385,7 @@ export function buildMsJrChapter(
 }
 
 export const MS_JR_BOOK_META = {
-  editionLabel: 'Edisi Bahasa Melayu Johor-Riau',
+  editionLabel: 'Penerbitan Berasingan Bahasa Melayu Johor-Riau — Berdasarkan Naskhah Asal Bahasa Inggeris Yang Diperakui',
   bookTitle: 'Buku Rekod 4B',
   subtitle: 'Kronik Sepuluh Tahun Orang Pertama Alex Vance (9 Mac 2016 – 9 Mac 2026)',
   authorName: 'Alex Vance',
@@ -396,10 +396,10 @@ export const MS_JR_BOOK_META = {
     halfTitle: 'Buku Rekod 4B',
     copyrightNotice: [
       'BUKU REKOD 4B: Kronik Sepuluh Tahun Orang Pertama (2016–2026)',
-      'Edisi Bahasa Melayu Johor-Riau — Cetakan Pertama Antarabangsa',
+      'Penerbitan Berasingan Bahasa Melayu Johor-Riau — Diterjemahkan daripada Penerbitan Asal Bahasa Inggeris Amerika Yang Diperakui (The Ledger of 4B)',
       'Hak Cipta Terpelihara © 2026 oleh Alex Vance di bawah Konvensyen Hak Cipta Antarabangsa.',
-      'ISBN 979-8-90041-203-0 (Edisi Omnibus Tiga Bahasa)',
-      'Diterbitkan serentak dalam Bahasa Inggeris Amerika Asal, Bahasa Arab Jordan (النسخة العربية الأردنية), dan Bahasa Melayu Johor-Riau.',
+      'ISBN Penerbitan Berasingan Bahasa Melayu Johor-Riau: 979-8-90041-203-0',
+      'Rujukan Teks Asal Yang Diperakui: Penerbitan Asal Bahasa Inggeris Amerika (ISBN 979-8-90041-201-6) dalam naskhah berasingan.',
       'Diatur huruf menggunakan Noto Serif mengikut piawaian buku dagangan antarabangsa 6 × 9 inci.',
       'Seni bina profil psikologi dikalibrasi mengikut Piaget, Erikson, Kohlberg, Bowlby serta indeks kecerdasan pelbagai dan daya tindak.',
     ],
@@ -423,17 +423,17 @@ export const MS_JR_BOOK_META = {
       'Tunggu—sebelum kamu berasa selesa mempercayai kesederhanaan perenggan pembukaan itu, ingat satu hukum yang kupelajari melalui jalan sukar antara tahun 2016 hingga 2026: di rumah dua guru kerjaya, setiap pengenalan yang bersih berfungsi seperti pintu bilik darjah berkunci yang menyembunyikan stor rahsia di balik peta Negeri New York. Setiap bab dalam kronik ini bermula dengan apa yang kupercayai pada hari tarikh itu ditulis, dan lebih daripada tujuh puluh peratus daripadanya disusuli halaman terkemudian yang berpatah balik merentasi bulan atau tahun untuk membalikkan ukuran polos itu seratus lapan puluh darjah.',
       'Aku mula menulis pada 9 Mac 2016 ketika genap enam tahun—bukan kerana budak dengan skor verbal dua puluh peratus secara semula jadi bermimpi mengarang manuskrip tiga ratus ribu perkataan, tetapi kerana Dr. Harlan menasihati ibu bapaku bahawa kanak-kanak yang pulih daripada bisu pascatrauma memerlukan buku pelan lantai peribadi tanpa sesiapa menyemak tatabahasanya. Ayah memberikanku buku rekod markah berkulit hitam, meletakkan pensel kayu tajam di antara jariku yang kaku, lalu membisikkan ayat yang memaku sepuluh tahun hidupku seterusnya: "Catat bentuk bilik dahulu, Alex. Manusia mudah lupa wajah, tetapi bilik sentiasa menyimpan sudutnya."',
       'Apa yang tidak dijangka oleh mak dan ayah sewaktu menyerahkan buku rekod itu ialah aku memiliki tujuh puluh peratus ingatan ruang-visual, tujuh puluh peratus kepekaan kinestetik, sembilan puluh peratus audit intrapersonal, dan sembilan puluh peratus obsesi eksistensial—digabungkan dengan ketidakseimbangan daya tindak dua belas berbanding enam yang mengekalkan wajahku tenang di meja sarapan sementara fikiranku mengindeks setiap kunci, tapak kasut, resit, dan ketukan paip pemanas selama sepuluh tahun penuh hingga 9 Mac 2026.',
-      'Kamu tidak sedang membaca biografi orang ketiga tentang seorang budak bernama Alex. Kamu sedang membaca buku rekod hitamku sendiri, dihimpun dalam sepuluh bahagian kronologi dan seratus bab, disahkan ayat demi ayat, serta diterbitkan serentak dalam Bahasa Inggeris Amerika, Bahasa Arab Jordan, dan Bahasa Melayu Johor-Riau—tiga bahasa yang dibawa makku merentas sempadan sebelum kelahiranku. Ukurlah setiap bilik bersamaku ketika menyelak lembaran. Menjelang halaman terakhir pada hari lahir keenam belasku, tiada satu pun daripada 9 Mac 2016 akan kelihatan serupa seperti malam aku meniup enam batang lilin di atas meja kayu berbekas bulatan air keempat.',
+      'Kamu tidak sedang membaca biografi orang ketiga tentang seorang budak bernama Alex. Kamu sedang membaca penerbitan berasingan Bahasa Melayu Johor-Riau daripada buku rekod hitamku sendiri, disediakan berasaskan edisi asal Bahasa Inggeris Amerika yang diperakui dan dihimpun dalam sepuluh bahagian kronologi serta seratus bab yang disahkan ayat demi ayat, di samping naskhah berasingan dalam Bahasa Inggeris asal dan Bahasa Arab Jordan—tiga bahasa yang dibawa makku merentas sempadan sebelum kelahiranku. Ukurlah setiap bilik bersamaku ketika menyelak lembaran, kerana menjelang halaman terakhir pada hari lahir keenam belasku tiada satu pun daripada 9 Mac 2016 akan kelihatan serupa seperti malam aku meniup enam batang lilin di atas meja kayu berbekas bulatan air keempat.',
     ],
   },
   epilogue: {
-    title: 'Epilog: Tiga Bahasa, Satu Buku Rekod Terbuka (9 Mac 2026)',
+    title: 'Epilog: Penerbitan Berasingan Johor-Riau Untuk Satu Buku Rekod Terbuka (9 Mac 2026)',
     paragraphs: [
       'Sepuluh tahun telah berlalu sejak aku mengukur tujuh tapak kasut kiriku merentasi lantai dapur kami di Morningside Heights. Hari ini ialah 9 Mac 2026. Usiaku kini enam belas tahun—masih berambut perang, masih berdarah O-negatif, masih anak tunggal yang mendiami Pangsapuri 4B—namun budak yang dahulu mengira jubin lantai bagi menenangkan debaran dada kini menggenggam seni bina lengkap tanpa suntingan dari tahun 2009 hingga 2026 di kedua-dua belah tangan.',
       'Setiap lingkaran pusingan yang kamu lalui merentasi seratus bab ini—daripada kunci pemanas perak dan resit ubat tunai untuk J.V., ke ruang tersembunyi dua puluh lapan inci di lif makanan lama, catatan hospital Jururawat Gable dua puluh enam minit selepas kelahiranku, wayar penggera Jurulatih Benjamin Miller, fail ugutan Arthur Voss, keterangan persekutuan Daniel Vance, dan nota kertas beras yang kusorokkan pada usia lima tahun di kulit belakang jilid pertama—akhirnya terkunci jelas tanpa walau satu engsel yang hilang.',
-      'Mak pernah tertanya-tanya mengapa aku berkeras menterjemah kesaksian ini ke Bahasa Arab Jordan dan Bahasa Melayu Johor-Riau di samping Bahasa Inggeris Amerika. Suratnya dari Peti Kebal 409 menjawab persoalan itu jua: mak pernah mengajar anak pelarian di Amman serta kesusasteraan sekolah menengah di Johor Bahru jauh sebelum kembali ke bilik darjah Manhattan pada tahun 2008. Menerbitkan buku rekod ini dalam ketiga-tiga bahasa memastikan tiada satu kota, arkib, atau cap rahsia mampu memadam rekod ini untuk kali kedua.',
+      'Mak pernah tertanya-tanya mengapa aku berkeras menerbitkan naskhah berasingan dalam Bahasa Arab Jordan dan Bahasa Melayu Johor-Riau di samping edisi asal Bahasa Inggeris Amerika yang diperakui. Suratnya dari Peti Kebal 409 menjawab persoalan itu jua: mak pernah mengajar anak pelarian di Amman serta kesusasteraan sekolah menengah di Johor Bahru jauh sebelum kembali ke bilik darjah Manhattan pada tahun 2008. Menyediakan tiga buku berasingan memastikan tiada satu kota, arkib, atau cap rahsia mampu memadam rekod ini untuk kali kedua.',
       'Angka daya tindakku tidak lagi melumpuhkanku. Penerimaan Dua Belas mengajarku kesabaran tanpa sifat pengecut; Penyelesaian Masalah Enam akhirnya berdiri tegak pada petang aku menuruni Tangga B tanpa gentar lalu menyerahkan cakera rakaman keselamatan asli di kaunter. Aku masih menulis dengan ayat ringkas yang mempercayai ukuran dinding berbanding kata sifat berhias, kerana kebenaran jauh lebih memerlukan sudut yang kukuh berbanding langit yang indah.',
-      'Sekiranya tanganmu memegang naskhah ini malam ini—sama ada membacanya dalam Inggeris New York, Arab Amman, ataupun Melayu Johor-Riau—kamu sedang memegang kerusi keempat yang tidak dapat kufahami pada usia enam tahun. Duduklah bertentangan denganku. Periksa tarikh-tarikhnya, uji jidarnya, sahkan setiap pusingan cerita yang berpatah balik ke Bab 1, dan biarkan lampu lorong terus menyala setelah aku menutup kulit buku ini.',
+      'Sekiranya tanganmu memegang naskhah berasingan Bahasa Melayu Johor-Riau ini malam ini, kamu sedang memegang kerusi keempat yang tidak dapat kufahami pada usia enam tahun. Duduklah bertentangan denganku. Periksa tarikh-tarikhnya, uji jidarnya, sahkan setiap pusingan cerita yang berpatah balik ke Bab 1, dan biarkan lampu lorong terus menyala setelah aku menutup kulit buku ini.',
     ],
   },
   appendix: {

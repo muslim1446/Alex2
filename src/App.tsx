@@ -1,11 +1,30 @@
+const EDITION_DOWNLOADS = [
+  {
+    href: '/api/book/download/en-US',
+    filename: 'Alex_Vance_The_Ledger_of_4B_Original_English.pdf',
+  },
+  {
+    href: '/api/book/download/ar-JO',
+    filename: 'Alex_Vance_Daftar_Shuqqah_4B_Jordanian_Arabic.pdf',
+  },
+  {
+    href: '/api/book/download/ms-JR',
+    filename: 'Alex_Vance_Buku_Rekod_4B_Johor_Riau_Malay.pdf',
+  },
+];
+
 export default function App() {
   const handleDownload = () => {
-    const link = document.createElement('a');
-    link.href = '/api/book/download';
-    link.download = 'Alex_2016_2026_International_Three_Editions.pdf';
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
+    EDITION_DOWNLOADS.forEach((item, index) => {
+      window.setTimeout(() => {
+        const link = document.createElement('a');
+        link.href = item.href;
+        link.download = item.filename;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+      }, index * 300);
+    });
   };
 
   return (

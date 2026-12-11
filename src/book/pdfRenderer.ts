@@ -605,8 +605,8 @@ function renderBackCoverHtml(book: CompiledBook): string {
 </html>`;
 }
 
-export async function renderOmnibusPdf(
-  books: CompiledBook[],
+export async function renderStandaloneBookPdf(
+  book: CompiledBook,
   outputPath: string,
 ): Promise<{ pageCount: number; fileSizeBytes: number }> {
   const browser = await chromium.launch({
@@ -616,11 +616,14 @@ export async function renderOmnibusPdf(
   });
 
   const mergedPdf = await PDFDocument.create();
-  mergedPdf.setTitle('The Ledger of 4B — Alex Vance (2016–2026) Trilingual Omnibus');
-  mergedPdf.setAuthor('Alex Vance');
-  mergedPdf.setSubject(
-    'Original American English, Jordanian Arabic, and Johor-Riau Malay Editions',
+  const isOriginal = book.edition === 'en-US';
+  mergedPdf.setTitle(
+    isOriginal
+      ? `${book.bookTitle} (Mandated Original Publication) — ${book.authorName}`
+      : `${book.bookTitle} (${book.editionLabel}) — ${book.authorName}`,
   );
+  mergedPdf.setAuthor(book.authorName);
+  mergedPdf.setSubject(book.editionLabel);
   mergedPdf.setCreator('International Trade Publishing Compiler');
 
   const appendPdfBytes = async (pdfBuffer: Buffer) => {
@@ -633,70 +636,67 @@ export async function renderOmnibusPdf(
 
   try {
     const page = await browser.newPage();
+    const isRtl = book.direction === 'rtl';
+    const fontFamily = isRtl
+      ? "'Noto Naskh Arabic', 'Noto Sans Arabic', serif"
+      : "'Noto Serif', Georgia, serif";
 
-    for (const book of books) {
-      const isRtl = book.direction === 'rtl';
-      const fontFamily = isRtl
-        ? "'Noto Naskh Arabic', 'Noto Sans Arabic', serif"
-        : "'Noto Serif', Georgia, serif";
+    const headerTemplate = `
+      <div style="width:100%; font-family:${fontFamily}; font-size:7.8pt; color:#666; padding: 0 0.75in; display:flex; justify-content:space-between; direction:${book.direction};">
+        <span>${escapeHtml(book.authorName)}</span>
+        <span>${escapeHtml(book.bookTitle)}</span>
+      </div>`;
 
-      const headerTemplate = `
-        <div style="width:100%; font-family:${fontFamily}; font-size:7.8pt; color:#666; padding: 0 0.75in; display:flex; justify-content:space-between; direction:${book.direction};">
-          <span>${escapeHtml(book.authorName)}</span>
-          <span>${escapeHtml(book.bookTitle)}</span>
-        </div>`;
+    const footerTemplate = `
+      <div style="width:100%; font-family:${fontFamily}; font-size:8pt; color:#444; text-align:center;">
+        <span class="pageNumber"></span>
+      </div>`;
 
-      const footerTemplate = `
-        <div style="width:100%; font-family:${fontFamily}; font-size:8pt; color:#444; text-align:center;">
-          <span class="pageNumber"></span>
-        </div>`;
+    // 1. Cover + Front Matter + Prologue
+    await page.setContent(renderCoversAndFrontMatterHtml(book), { waitUntil: 'load' });
+    const frontPdf = await page.pdf({
+      width: '6in',
+      height: '9in',
+      printBackground: true,
+      displayHeaderFooter: false,
+      margin: { top: '0in', right: '0in', bottom: '0in', left: '0in' },
+    });
+    await appendPdfBytes(Buffer.from(frontPdf));
 
-      // 1. Cover + Front Matter + Prologue
-      await page.setContent(renderCoversAndFrontMatterHtml(book), { waitUntil: 'load' });
-      const frontPdf = await page.pdf({
+    // 2. Interior Chapters rendered cleanly in 2-part batches (5 chunks)
+    const partRanges: [number, number, boolean][] = [
+      [1, 2, false],
+      [3, 4, false],
+      [5, 6, false],
+      [7, 8, false],
+      [9, 10, true],
+    ];
+
+    for (const [startP, endP, includeBack] of partRanges) {
+      const html = renderChaptersChunkHtml(book, startP, endP, includeBack);
+      await page.setContent(html, { waitUntil: 'load' });
+      const bodyPdf = await page.pdf({
         width: '6in',
         height: '9in',
         printBackground: true,
-        displayHeaderFooter: false,
-        margin: { top: '0in', right: '0in', bottom: '0in', left: '0in' },
+        displayHeaderFooter: true,
+        headerTemplate,
+        footerTemplate,
+        margin: { top: '0.78in', right: '0.72in', bottom: '0.82in', left: '0.78in' },
       });
-      await appendPdfBytes(Buffer.from(frontPdf));
-
-      // 2. Interior Chapters rendered cleanly in 2-part batches (5 chunks per edition) for bounded memory
-      const partRanges: [number, number, boolean][] = [
-        [1, 2, false],
-        [3, 4, false],
-        [5, 6, false],
-        [7, 8, false],
-        [9, 10, true],
-      ];
-
-      for (const [startP, endP, includeBack] of partRanges) {
-        const html = renderChaptersChunkHtml(book, startP, endP, includeBack);
-        await page.setContent(html, { waitUntil: 'load' });
-        const bodyPdf = await page.pdf({
-          width: '6in',
-          height: '9in',
-          printBackground: true,
-          displayHeaderFooter: true,
-          headerTemplate,
-          footerTemplate,
-          margin: { top: '0.78in', right: '0.72in', bottom: '0.82in', left: '0.78in' },
-        });
-        await appendPdfBytes(Buffer.from(bodyPdf));
-      }
-
-      // 3. Back Cover
-      await page.setContent(renderBackCoverHtml(book), { waitUntil: 'load' });
-      const backCoverPdf = await page.pdf({
-        width: '6in',
-        height: '9in',
-        printBackground: true,
-        displayHeaderFooter: false,
-        margin: { top: '0in', right: '0in', bottom: '0in', left: '0in' },
-      });
-      await appendPdfBytes(Buffer.from(backCoverPdf));
+      await appendPdfBytes(Buffer.from(bodyPdf));
     }
+
+    // 3. Back Cover
+    await page.setContent(renderBackCoverHtml(book), { waitUntil: 'load' });
+    const backCoverPdf = await page.pdf({
+      width: '6in',
+      height: '9in',
+      printBackground: true,
+      displayHeaderFooter: false,
+      margin: { top: '0in', right: '0in', bottom: '0in', left: '0in' },
+    });
+    await appendPdfBytes(Buffer.from(backCoverPdf));
   } finally {
     await browser.close();
   }
