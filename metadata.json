@@ -1,0 +1,6 @@
+{
+  "name": "The Ledger of 4B: Alex's Ten-Year Chronicle (2016–2026)",
+  "description": "A trilingual international edition book download (American English, Jordanian Arabic, Johor-Riau Malay) written in the first-person voice of Alex (2016–2026).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
